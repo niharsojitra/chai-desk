@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Card from '../components/Card.jsx';
-import { useData } from '../api.js';
+import { useData, API_URL } from '../api.js';
 
 const currentMonth = () => new Date().toISOString().slice(0, 7);
 
@@ -11,7 +11,7 @@ export default function Reports() {
 
   // Download via fetch so the JWT stays in the Authorization header (not in the URL)
   const exportCsv = async () => {
-    const res = await fetch(`/api/reports/export?month=${month}`, {
+    const res = await fetch(`${API_URL}/api/reports/export?month=${month}`, {
       headers: { Authorization: localStorage.token || '' },
     });
     if (!res.ok) {
