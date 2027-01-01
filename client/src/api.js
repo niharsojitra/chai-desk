@@ -4,7 +4,7 @@ import { io } from 'socket.io-client';
 export const API_URL = import.meta.env.VITE_API_URL || '';
 
 export async function api(path, method = 'GET', body) {
-  const res = await fetch('/api/' + path, {
+  const res = await fetch(`${API_URL}/api/${path}`, {
     method, body: body && JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', Authorization: localStorage.token || '' },
   });
@@ -18,6 +18,6 @@ export async function api(path, method = 'GET', body) {
 export function useData(path) {
   const [data, setData] = useState();
   const load = () => api(path).then(setData);
-  useEffect(() => { load(); const s = io(); s.on('orders', load); return () => s.close(); }, [path]);
+  useEffect(() => { load(); const s = io(API_URL || undefined); s.on('orders', load); return () => s.close(); }, [path]);
   return [data, load];
 }
